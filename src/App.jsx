@@ -1,16 +1,19 @@
-import Sentencja from './Sentencja.jsx';
+import { useState } from 'react';
+import Formularz from './Formularz.jsx';
 import ListaSentencji from './ListaSentencji.jsx';
 import { sentencje } from './sentencje.js';
-import Formularz from './Formularz.jsx';
-
 function App() {
-  return (
-    <main>
-    <h1>Sentencje</h1>
-    <Sentencja tekst="Strach zabija umysł." autor="Frank Herbert, Diuna" />
-    <Formularz />
-    <ListaSentencji lista={sentencje} />
-    </main>
-  );
+const [lista, setLista] = useState(sentencje);
+function dodaj(tekst) {
+const nowa = { id: Date.now(), te kst: tekst };
+setLista([nowa, ...lista]);
+}
+return (
+<main>
+<h1>Sentencje</h1>
+<Formularz onDodaj={dodaj} />
+<ListaSentencji lista={lista} />
+</main>
+);
 }
 export default App;
