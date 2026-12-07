@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Formularz from './Formularz.jsx';
 import ListaSentencji from './ListaSentencji.jsx';
+import SentencjaChwili from './SentencjaChwili.jsx';
 function App() {
     const [lista, setLista] = useState([]);
     const [status, setStatus] = useState('wczytywanie');
@@ -26,12 +27,16 @@ function App() {
         setLista([nowa, ...lista]);
     }
 
-return (
-    <main>
-        <h1>Sentencje</h1>
-        <Formularz onDodaj={dodaj} />
-        {status === 'wczytywanie' && <p>Wczytywanie…</p>}
-        {status === 'blad' && <p className="blad">Nie udało się wczytać sentencji.</p>}
-        {status === 'gotowe' && <ListaSentencji lista={lista} />}
-    </main>
-);
+    return (
+        <main>
+            <h1>Sentencje</h1>
+            <SentencjaChwili lista={lista} />
+            <Formularz onDodaj={dodaj} />
+            {status === 'wczytywanie' && <p>Wczytywanie…</p>}
+            {status === 'blad' && <p className="blad">Nie udało się wczytać sentencji.</p>}
+            {status === 'gotowe' && <ListaSentencji lista={lista} />}
+        </main>
+    );
+
+}
+export default App;
